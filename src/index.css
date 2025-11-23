@@ -1,13 +1,13 @@
 :root {
   /* Palette */
-  --text-primary: #e0e0e0;  /* main text */
+  --text-primary: #ffffff;  /* main text */
   --text-muted: #a0a0a0;    /* secondary text */
   --text-light: #ffffff;    /* very light text */
   --accent: #5ab9ea;        /* highlight color */
   --danger: #ff6b6b;
   --success: #28a745;
 
-  --bg: #1a1b23;            /* page background */
+  --bg: #000000;            /* page background */
   --bg-dark: #252732;       /* dark cards / inputs */
   --card: #252732;           /* card background */
   --card-border: rgba(255,255,255,0.08);
@@ -33,6 +33,11 @@ html, body, #root {
   color: var(--text-primary);
   line-height: 1.6;
   scroll-behavior: smooth;
+}
+
+/* Ensure all text elements inherit white color */
+*, *::before, *::after {
+  color: var(--text-primary) !important;
 }
 
 /* Page fade-in for transitions */
@@ -237,6 +242,53 @@ h3 { font-size: clamp(16px, 2.2vw, 20px); margin: 0.5em 0; }
 @media (max-width: 720px) {
   .home-nav .nav-button { padding: 10px; font-size: 14px; }
   .home-nav { margin-bottom: 12px; }
+}
+
+/* Added responsive rules for global layout */
+@media (max-width: 768px) {
+  main {
+    padding: 10px;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 12px;
+  }
+
+  .site-nav {
+    flex-direction: column;
+    padding: 10px;
+  }
+
+  .site-nav .nav-links {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .site-nav .nav-links a {
+    font-size: 1rem;
+    padding: 10px;
+  }
+}
+
+@media (min-width: 769px) {
+  .site-nav {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .site-nav .nav-links {
+    flex-direction: row;
+    gap: 20px;
+  }
+
+  .site-nav .nav-links a {
+    font-size: 1.2rem;
+    padding: 8px 12px;
+  }
 }
 
 /* Utility container to center content */

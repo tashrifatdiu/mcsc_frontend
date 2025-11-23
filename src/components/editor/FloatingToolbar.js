@@ -14,7 +14,7 @@ export default function FloatingToolbar({ selection, onAction }) {
     const rect = range.getBoundingClientRect();
     
     setPosition({
-      top: rect.top - 40,
+      top: Math.max(rect.top - 50, 10), // Ensure toolbar doesn't overlap editor content
       left: rect.left + (rect.width / 2) - 100
     });
     setVisible(true);
@@ -34,8 +34,9 @@ export default function FloatingToolbar({ selection, onAction }) {
     >
       <button onClick={() => onAction('bold')} title="Bold">B</button>
       <button onClick={() => onAction('italic')} title="Italic">I</button>
-      <button disabled title="Link (disabled)">🔗</button>
-      <button onClick={() => onAction('highlight')} title="Highlight">⚡</button>
+      <button onClick={() => onAction('link')} title="Link">
+        <span role="img" aria-label="Link">🔗</span>
+      </button>
     </div>
   );
 }

@@ -21,6 +21,9 @@ import Login from './pages/Login';
 import PastEvents from './pages/PastEvents';
 import FutureEvents from './pages/FutureEvents';
 import EventDetail from './pages/EventDetail';
+import CoursePage from './pages/CoursePage';
+import NotAuthorized from './pages/NotAuthorized';
+import CertificateManagement from './pages/CertificateManagement';
 
 function App() {
   return (
@@ -46,11 +49,14 @@ function App() {
                 <Route path="/admin/journals/:id" element={<AdminJournalView />} />
                 <Route path="/courses" element={<Courses />} />
                 <Route path="/admin/courses" element={<AdminCourses />} />
+                <Route path="/courses/:courseId" element={<CoursePage />} />
           <Route path="/events/past" element={<PastEvents />} />
           <Route path="/events/future" element={<FutureEvents />} />
           <Route path="/events/:id" element={<EventDetail />} />
           <Route path="/signup" element={<SignUp />} />
           <Route path="/login" element={<Login />} />
+          <Route path="/not-authorized" element={<NotAuthorized />} />
+          <Route path="/certificate-management" element={<CertificateManagement />} />
           {/* existing routes */}
         </Routes>
       </main>

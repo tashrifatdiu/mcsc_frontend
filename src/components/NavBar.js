@@ -1,7 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import '../index.css';
+import './NavBar.css'; // Import the CSS file for styles
 import { supabase } from '../lib/supabase';
+import logo from './mcsclogo.png';
 
 const NavBar = () => {
   const [user, setUser] = useState(null);
@@ -81,38 +83,6 @@ const NavBar = () => {
     };
   }, [open]);
 
-  // Focus-trap: when the mobile nav is open, keep focus inside nav links
-  useEffect(() => {
-    if (!open || !navRef.current) return;
-
-    const container = navRef.current;
-    const focusableSelector = 'a, button, [tabindex]:not([tabindex="-1"])';
-    const focusable = Array.from(container.querySelectorAll(focusableSelector)).filter(el => !el.hasAttribute('disabled'));
-    if (focusable.length) {
-      focusable[0].focus();
-    }
-
-    function handleKey(e) {
-      if (e.key !== 'Tab') return;
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (e.shiftKey) {
-        if (document.activeElement === first) {
-          e.preventDefault();
-          last.focus();
-        }
-      } else {
-        if (document.activeElement === last) {
-          e.preventDefault();
-          first.focus();
-        }
-      }
-    }
-
-    document.addEventListener('keydown', handleKey);
-    return () => document.removeEventListener('keydown', handleKey);
-  }, [open]);
-
   async function handleLogout() {
     try {
       await supabase.auth.signOut();
@@ -136,7 +106,10 @@ const NavBar = () => {
   return (
     <nav className="site-nav" role="navigation" ref={navRef}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-        <div className="brand">Milestone College Science Club</div>
+        <div className="brand">
+         <img src={logo} alt="Club Logo" style={{ height: '40px', verticalAlign: 'middle' }} />
+
+        </div>
         <button
           className="nav-toggle btn btn-ghost"
           aria-label={open ? 'Close navigation' : 'Open navigation'}
@@ -161,33 +134,148 @@ const NavBar = () => {
         <Link to="/journal/gallery" onClick={() => setOpen(false)}>Gallery</Link>
         <Link to="/events/past" onClick={() => setOpen(false)}>Past Events</Link>
         <Link to="/events/future" onClick={() => setOpen(false)}>Upcoming Events</Link>
-        <Link to="/club" onClick={() => setOpen(false)}>Club</Link>
-        <Link to="/olympiad" onClick={() => setOpen(false)}>Olympiad</Link>
         <Link to="/registration-request" onClick={() => setOpen(false)}>Registration Request</Link>
         <Link to="/admin-verify" onClick={() => setOpen(false)}>Admin Verify</Link>
         {!user && <Link to="/login" onClick={() => setOpen(false)}>Login</Link>}
         {!user && <Link to="/signup" onClick={() => setOpen(false)}>Sign Up</Link>}
-        {user && <Link to="/dashboard" onClick={() => setOpen(false)}>Dashboard</Link>}
       </div>
 
       <div style={{ marginLeft: 16, display: 'flex', gap: 10, alignItems: 'center' }}>
         {user ? (
           <>
-            <div style={{ 
-              color: 'var(--primary)', 
-              fontSize: 14,
-              textShadow: 'var(--primary-glow)'
-            }}>
-              {user.user_metadata?.full_name
-                ? user.user_metadata.full_name
-                : (user.email || user.id)}
-            </div>
+            <Link
+              to="/dashboard"
+              style={{
+                color: '#fff',
+                backgroundColor: '#28a745', // Updated color to a green shade
+                padding: '8px 16px',
+                borderRadius: '20px',
+                textDecoration: 'none',
+                fontWeight: 'bold',
+                boxShadow: '0 4px 8px rgba(0, 0, 0, 0.2)',
+                transition: 'transform 0.2s',
+              }}
+              onMouseEnter={(e) => e.target.style.transform = 'scale(1.05)'}
+              onMouseLeave={(e) => e.target.style.transform = 'scale(1)'}
+            >
+              {user.user_metadata?.full_name || user.email || 'Dashboard'}
+            </Link>
             <button className="btn btn-ghost" onClick={handleLogout}>
               Logout
             </button>
           </>
         ) : null}
       </div>
+
+      <style>
+        {`
+            .site-nav {
+              background: #333;
+              box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+              padding: 10px 20px;
+            }
+
+            .site-nav .brand {
+              font-size: 1.5rem;
+              font-weight: bold;
+              color: white;
+              text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+            }
+
+            .nav-links a {
+              color: white;
+              font-weight: 500;
+              padding: 8px 12px;
+              border-radius: 4px;
+              transition: background-color 0.3s, transform 0.2s;
+            }
+
+            .nav-links a:hover {
+              background-color: rgba(255, 255, 255, 0.2);
+              transform: scale(1.05);
+            }
+
+            .nav-toggle {
+              color: white;
+              font-size: 1.2rem;
+              border: none;
+              background: none;
+              cursor: pointer;
+              transition: transform 0.2s;
+            }
+
+            .nav-toggle:hover {
+              transform: scale(1.1);
+            }
+
+            .nav-item-with-dropdown:hover .nav-dropdown {
+              display: block;
+            }
+
+            .nav-dropdown {
+              display: none;
+              position: absolute;
+              background: #444;
+              color: white;
+              box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+              border-radius: 4px;
+              padding: 10px;
+              z-index: 1000;
+            }
+
+            .nav-dropdown a {
+              color: white;
+              padding: 5px 10px;
+              display: block;
+              border-radius: 4px;
+              transition: background-color 0.3s;
+            }
+
+            .nav-dropdown a:hover {
+              background-color: #555;
+            }
+
+          @media (max-width: 768px) {
+            .site-nav {
+              flex-direction: column;
+              padding: 10px;
+            }
+
+            .nav-links {
+              display: flex;
+              flex-direction: column;
+              gap: 10px;
+            }
+
+            .nav-links a {
+              font-size: 1rem;
+              padding: 10px;
+            }
+
+            .nav-toggle {
+              font-size: 1.5rem;
+            }
+          }
+
+          @media (min-width: 769px) {
+            .site-nav {
+              flex-direction: row;
+              justify-content: space-between;
+            }
+
+            .nav-links {
+              display: flex;
+              flex-direction: row;
+              gap: 20px;
+            }
+
+            .nav-links a {
+              font-size: 1.2rem;
+              padding: 8px 12px;
+            }
+          }
+        `}
+      </style>
     </nav>
   );
 };

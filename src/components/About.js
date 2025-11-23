@@ -29,7 +29,7 @@ export default function About() {
           </ul>
         </div>
 
-        <aside style={{ padding: 14, borderRadius: 12, background: 'linear-gradient(180deg,#fff,#f7fdff)', border: '1px solid rgba(2,6,23,0.03)' }}>
+        <aside style={{ padding: 14, borderRadius: 12, background: 'linear-gradient(180deg,#333,#444)', border: '1px solid rgba(255,255,255,0.1)', color: '#fff' }}>
           <h4 style={{ margin: '0 0 8px 0' }}>Quick facts</h4>
           <p style={{ margin: 0 }}><strong>Members:</strong> 200+</p>
           <p style={{ margin: 0 }}><strong>Established:</strong> 2016</p>

@@ -194,6 +194,60 @@ export default function Dashboard() {
           </div>
         )}
       </div>
+
+      {/* Certificate Verification Section */}
+      <CertificateVerification />
+    </div>
+  );
+}
+
+// Certificate Verification Component
+function CertificateVerification() {
+  const [searchId, setSearchId] = useState('');
+  const [certificate, setCertificate] = useState(null);
+  const [error, setError] = useState(null);
+
+  async function handleVerify() {
+    setError(null);
+    setCertificate(null);
+    try {
+      const res = await fetch(`${process.env.REACT_APP_API_BASE || 'http://localhost:5000'}/api/courses/verify-certificate/${searchId}`);
+      if (!res.ok) {
+        const data = await res.json();
+        throw new Error(data.error || 'Verification failed');
+      }
+      const data = await res.json();
+      setCertificate(data.certificate);
+    } catch (err) {
+      setError(err.message);
+    }
+  }
+
+  return (
+    <div className="card" style={{ padding: 14, marginTop: 16 }}>
+      <h3>Verify Certificate</h3>
+      <div style={{ marginTop: 8 }}>
+        <label>Search ID:
+          <input
+            className="admin-input"
+            value={searchId}
+            onChange={(e) => setSearchId(e.target.value)}
+            placeholder="Enter certificate search ID"
+          />
+        </label>
+        <button className="btn btn-primary" onClick={handleVerify} style={{ marginLeft: 8 }}>Verify</button>
+      </div>
+      {error && <div style={{ color: 'red', marginTop: 8 }}>{error}</div>}
+      {certificate && (
+        <div style={{ marginTop: 16 }}>
+          <h4>Verified Certificate</h4>
+          <p><strong>Name:</strong> {certificate.name}</p>
+          <p><strong>Serving Event:</strong> {certificate.servingEvent}</p>
+          <p><strong>Code:</strong> {certificate.code}</p>
+          <p><strong>Class:</strong> {certificate.class}</p>
+          <p><strong>HSC Batch:</strong> {certificate.hscBatch}</p>
+        </div>
+      )}
     </div>
   );
 }

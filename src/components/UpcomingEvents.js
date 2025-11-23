@@ -29,7 +29,7 @@ export default function UpcomingEvents() {
             </div>
             <p className="small-muted" style={{ marginTop: 10 }}>{e.desc}</p>
             <div style={{ marginTop: 10 }}>
-              <button style={{ padding:'8px 12px', borderRadius:8, border:'1px solid rgba(2,6,23,0.06)', background:'#fff' }}>Details</button>
+              <button style={{ padding:'8px 12px', borderRadius:8, border:'1px solid rgba(2,6,23,0.06)', background:'#333', color:'#fff' }}>Details</button>
             </div>
           </div>
         ))}

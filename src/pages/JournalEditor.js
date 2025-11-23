@@ -112,6 +112,20 @@ export default function JournalEditor() {
   // Handle editor actions
   const handleAction = async (action) => {
     switch (action) {
+      case 'link':
+        const url = prompt('Enter URL:', 'https://');
+        if (url) {
+          const sel = window.getSelection();
+          if (sel.rangeCount > 0) {
+            const range = sel.getRangeAt(0);
+            const anchor = document.createElement('a');
+            anchor.href = url;
+            anchor.textContent = range.toString();
+            range.deleteContents();
+            range.insertNode(anchor);
+          }
+        }
+        break;
       case 'latex':
         insertLatex();
         break;
@@ -135,9 +149,6 @@ export default function JournalEditor() {
         break;
       case 'code':
         await toggleCodeBlock();
-        break;
-      case 'highlight':
-        await toggleHighlight();
         break;
       // Lists
       case 'bullet':
@@ -246,44 +257,8 @@ export default function JournalEditor() {
       italic: document.queryCommandState('italic'),
       underline: document.queryCommandState('underline'),
       bullet: document.queryCommandState('insertUnorderedList'),
-      number: document.queryCommandState('insertOrderedList'),
-      highlight: (() => {
-        try {
-          const sel = window.getSelection();
-          if (!sel || sel.rangeCount === 0) return false;
-          let node = sel.anchorNode;
-          while (node && node !== editorRef.current) {
-            if (node.nodeType === 1 && node.tagName && node.tagName.toLowerCase() === 'mark') return true;
-            node = node.parentNode;
-          }
-        } catch (e) { /* ignore */ }
-        return false;
-      })()
+      number: document.queryCommandState('insertOrderedList')
     });
-  };
-
-  // Toggle highlight (mark) around current selection
-  const toggleHighlight = async () => {
-    const sel = window.getSelection();
-    if (!sel || sel.rangeCount === 0) return;
-    const anchor = sel.anchorNode;
-    // reuse getAncestorBlock but search for inline mark
-    const markAncestor = getAncestorBlock(anchor, ['mark']);
-    if (markAncestor) {
-      // unwrap mark by replacing its contents (keeps the text editable)
-      selectElement(markAncestor); // selects contents
-      const inner = markAncestor.innerHTML;
-      document.execCommand('insertHTML', false, inner);
-      setTimeout(() => updateActiveTools(), 20);
-      return;
-    }
-
-    // wrap selection in <mark>
-    const selectedHtml = getSelectedHtml();
-    if (!selectedHtml) return;
-    const html = `<mark>${selectedHtml}</mark>`;
-    document.execCommand('insertHTML', false, html);
-    setTimeout(() => updateActiveTools(), 20);
   };
 
   // Helpers for block/list insertion

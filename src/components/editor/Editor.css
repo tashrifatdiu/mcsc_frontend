@@ -11,6 +11,8 @@
   --radius: 12px;
   --shadow: 0 8px 30px rgba(9,6,22,0.6);
   --editor-font: 'Quicksand', system-ui, sans-serif;
+  --editor-bg: #000000; /* Matte black */
+  --editor-text: #ffffff; /* White text */
 }
 
 /* Editor container - matches component markup */
@@ -21,6 +23,11 @@
   padding: 18px;
   background: transparent; /* keep page background visible */
   color: var(--text);
+}
+
+.editor-container {
+  background-color: var(--editor-bg);
+  color: var(--editor-text);
 }
 
 .editor-header{
@@ -80,6 +87,24 @@
   border-color: #e5e7eb;
 }
 .editor-tool-btn.active{ background: #e5e7eb; color: #111827; border-color: #d1d5db; box-shadow: none; }
+
+/* Updated button styles for better contrast */
+.editor-tool-btn {
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border-bright);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.editor-tool-btn:hover {
+  background: var(--primary);
+  color: #ffffff;
+  transform: scale(1.05);
+}
+.editor-tool-btn.active {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
 
 /* Floating toolbar tweaks */
 .floating-toolbar{ background: #ffffff; border: 1px solid #e5e7eb; box-shadow: none; }
@@ -161,20 +186,19 @@
   height: 32px;
   border-radius: 4px;
   border: 1px solid var(--border-bright);
-  background: var(--bg-dark);
+  background: var(--card);
   color: var(--text);
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.2s ease;
+  transition: background 0.2s ease, transform 0.2s ease;
 }
 
 .floating-toolbar button:hover {
-  /* no-op hover to avoid distractions */
-  background: var(--card);
-  border-color: var(--border-bright);
-  color: var(--text);
+  background: var(--primary);
+  color: #ffffff;
+  transform: scale(1.05);
 }
 
 /* Editor content area */
@@ -196,6 +220,11 @@
   outline: none;
   border-color: rgba(59,130,246,0.18);
   box-shadow: 0 10px 30px rgba(59,130,246,0.08);
+}
+
+.editor-content {
+  background-color: var(--editor-bg);
+  color: var(--editor-text);
 }
 
 /* Typography styles */

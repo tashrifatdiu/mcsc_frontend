@@ -40,10 +40,12 @@ export default function MyDrafts() {
         <div style={{ display: 'grid', gap: 12 }}>
           {error && <div style={{ color: 'crimson' }}>{error}</div>}
           {drafts.map(j => (
-            <div key={j._id} style={{ padding:12, borderRadius:10, border:'1px solid rgba(2,6,23,0.04)', background:'#fff' }}>
-              <Link to={`/journal/edit/${j._id}`} style={{ fontSize:18, fontWeight:700, color:'#0b3b8a' }}>{j.title || '(Untitled draft)'}</Link>
-              <div style={{ color:'#6b7280', marginTop:6 }}>{j.authorName || j.authorEmail} • {new Date(j.createdAt).toLocaleString()}</div>
-              <div style={{ marginTop:8, color:'#334155' }} dangerouslySetInnerHTML={{ __html: (j.bodyHtml || '').slice(0, 300) + (j.bodyHtml && j.bodyHtml.length > 300 ? '...' : '') }} />
+            <div key={j._id} style={{ padding:12, borderRadius:10, border:'1px solid rgba(255,255,255,0.1)', background:'#333', color:'#fff' }}>
+              <Link to={`/journal/edit/${j._id}`} style={{ fontSize:18, fontWeight:700, color:'#90caf9' }}>{j.title || '(Untitled draft)'}</Link>
+              <div style={{ color:'#ccc', marginTop:6 }}>{j.authorName || j.authorEmail} 
+                
+              </div>
+              <div style={{ marginTop:8, color:'#ddd' }} dangerouslySetInnerHTML={{ __html: (j.bodyHtml || '').slice(0, 300) + (j.bodyHtml && j.bodyHtml.length > 300 ? '...' : '') }} />
             </div>
           ))}
           {drafts.length === 0 && <div>No drafts yet.</div>}

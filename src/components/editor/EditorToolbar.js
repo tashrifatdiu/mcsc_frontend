@@ -3,7 +3,7 @@ import { EDITOR_TOOLS } from './EditorConfig';
 
 export default function EditorToolbar({ onAction, activeTools = {} }) {
   // no disabled tools by default here — features are implemented or removed
-  const disabledToolNames = new Set();
+  const disabledToolNames = new Set(['link']); // Disable non-functional tools like 'link'
 
   const renderToolGroup = (tools, groupName, disableGroup = false) => (
     <div className="editor-toolbar-group">
@@ -20,7 +20,7 @@ export default function EditorToolbar({ onAction, activeTools = {} }) {
               type="button"
               disabled={disabled}
             >
-              {tool.icon}
+              {tool.icon || tool.name}
             </button>
           );
         })}

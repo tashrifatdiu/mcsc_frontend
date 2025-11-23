@@ -146,3 +146,22 @@ a:hover { text-decoration: underline; }
 
 /* Improve clickable area and spacing on small devices */
 .home-nav .nav-button { width: 100%; }
+
+/* Override Home Page Styles */
+.home-root {
+  background-color: var(--bg);
+  color: var(--text-primary);
+}
+
+.home-header, .home-main, .home-aside, .home-content {
+  background-color: var(--bg);
+  color: var(--text-primary);
+}
+
+/* Ensure all sections and cards use matte black and white text */
+.home-section {
+  background-color: var(--bg);
+  color: var(--text-primary);
+  border: none;
+  box-shadow: none;
+}

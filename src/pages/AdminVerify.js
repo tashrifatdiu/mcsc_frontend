@@ -124,8 +124,9 @@ const AdminVerify = () => {
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <h2 style={{ marginTop: 0 }}>Admin Verify — {adminInfo.username} ({adminInfo.building})</h2>
         <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
-            <button className="btn btn-danger" onClick={handleLogout}>Logout</button>
-            <button className="btn btn-ghost" onClick={() => window.location.href = '/admin/journals'}>Journal Admin</button>
+          <button className="btn btn-danger" onClick={handleLogout}>Logout</button>
+          <button className="btn btn-ghost" onClick={() => window.location.href = '/admin/journals'}>Journal Admin</button>
+          <button className="btn btn-ghost" onClick={() => window.location.href = '/admin/courses'}>Course Admin</button>
         </div>
       </div>
 

@@ -193,9 +193,8 @@ export async function fetchCourseById(id) {
   return data;
 }
 
-export async function adminCreateCourse(payload, adminToken) {
+export async function adminCreateCourse(payload) {
   const headers = { 'Content-Type': 'application/json' };
-  if (adminToken) headers.Authorization = `Bearer ${adminToken}`;
   const res = await fetch(`${API_BASE.replace(/\/$/, '')}/api/courses`, {
     method: 'POST', headers, body: JSON.stringify(payload)
   });
@@ -204,9 +203,8 @@ export async function adminCreateCourse(payload, adminToken) {
   return data;
 }
 
-export async function adminUpdateCourse(id, payload, adminToken) {
+export async function adminUpdateCourse(id, payload) {
   const headers = { 'Content-Type': 'application/json' };
-  if (adminToken) headers.Authorization = `Bearer ${adminToken}`;
   const res = await fetch(`${API_BASE.replace(/\/$/, '')}/api/courses/${id}`, {
     method: 'PATCH', headers, body: JSON.stringify(payload)
   });
@@ -215,9 +213,8 @@ export async function adminUpdateCourse(id, payload, adminToken) {
   return data;
 }
 
-export async function adminDeleteCourse(id, adminToken) {
-  const headers = adminToken ? { Authorization: `Bearer ${adminToken}` } : {};
-  const res = await fetch(`${API_BASE.replace(/\/$/, '')}/api/courses/${id}`, { method: 'DELETE', headers });
+export async function adminDeleteCourse(id) {
+  const res = await fetch(`${API_BASE.replace(/\/$/, '')}/api/courses/${id}`, { method: 'DELETE' });
   const data = await res.json().catch(() => null);
   if (!res.ok) throw new Error(data?.error || 'Delete failed');
   return data;
